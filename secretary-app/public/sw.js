@@ -1,5 +1,5 @@
 // Network first, so a new version shows at once; the saved copy only opens the screen when offline. Data is never cached.
-const NAME = "yl-desk-1", FILES = ["./", "app.js", "store.js", "config.js", "supabase.js", "art.jpg", "icon-192.png", "manifest.webmanifest"];
+const NAME = "yl-desk-2", FILES = ["./", "app.js", "store.js", "config.js", "supabase.js", "art.jpg", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))) });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {
